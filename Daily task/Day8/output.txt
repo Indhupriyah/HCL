@@ -1,0 +1,3 @@
+Product 101: Java Book
+Ascending prices: [200, 350, 500, 800]
+Descending prices: [800, 500, 350, 200]
