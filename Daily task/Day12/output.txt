@@ -1,0 +1,4 @@
+Item: Calculator
+Affordable: true
+Price with delivery: Rs. 440
+Campus Marketplace
