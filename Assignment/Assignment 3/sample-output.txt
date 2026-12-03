@@ -1,7 +1,8 @@
 STUDENT RECORD APPLICATION
 1. Add student
 2. Display students
-3. Exit
+3. Search by register number
+4. Exit
 Enter choice: 1
 Register number: 23IS001
 Name: Priya
@@ -12,8 +13,10 @@ Student added successfully.
 STUDENT RECORD APPLICATION
 1. Add student
 2. Display students
-3. Exit
-Enter choice: 2
+3. Search by register number
+4. Exit
+Enter choice: 3
+Enter register number to search: 23IS001
 Register Number: 23IS001
 Name: Priya
 Department: Information Science
@@ -23,6 +26,7 @@ Year: 3
 STUDENT RECORD APPLICATION
 1. Add student
 2. Display students
-3. Exit
-Enter choice: 3
+3. Search by register number
+4. Exit
+Enter choice: 4
 Exiting application.
