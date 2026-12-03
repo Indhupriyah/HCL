@@ -1,0 +1,8 @@
+Marketplace prices:
+Item 1: Rs. 250
+Item 2: Rs. 400
+Item 3: Rs. 600
+Item 4: Rs. 800
+Total: Rs. 2050
+Highest price: Rs. 800
+Total is even
