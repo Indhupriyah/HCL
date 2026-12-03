@@ -1,0 +1,3 @@
+Example output (depends on the rows in the products table):
+Java Book - Rs. 250.00
+Calculator - Rs. 400.00
