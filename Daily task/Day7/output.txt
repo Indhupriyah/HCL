@@ -1,0 +1,4 @@
+Item list: [Java Book, Calculator, Backpack]
+Categories: [Books, Electronics]
+Next buyer: Priya
+Remaining waitlist: [Arun]
