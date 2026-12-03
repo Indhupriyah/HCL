@@ -1,0 +1,4 @@
+Seller: Name not provided
+Listed date: 2026-12-01
+Today: 2026-12-03
+Days since listing: 2
