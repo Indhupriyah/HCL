@@ -1,0 +1,4 @@
+Product details saved.
+Saved file content:
+Java Book - Rs. 250
+Calculator - Rs. 400
