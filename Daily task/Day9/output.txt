@@ -1,0 +1,3 @@
+Valid price: Rs. 250.0
+Error: Price must be greater than zero
+Price validation completed
