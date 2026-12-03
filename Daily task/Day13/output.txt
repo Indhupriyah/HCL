@@ -1,0 +1,2 @@
+Affordable prices: [150, 250, 400]
+Total listing value: Rs. 2200
