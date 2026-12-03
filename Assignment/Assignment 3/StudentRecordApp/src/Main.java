@@ -12,7 +12,8 @@ public class Main {
             System.out.println("\nSTUDENT RECORD APPLICATION");
             System.out.println("1. Add student");
             System.out.println("2. Display students");
-            System.out.println("3. Exit");
+            System.out.println("3. Search by register number");
+            System.out.println("4. Exit");
             System.out.print("Enter choice: ");
 
             while (!scanner.hasNextInt()) {
@@ -49,13 +50,25 @@ public class Main {
                     break;
 
                 case 3:
+                    System.out.print("Enter register number to search: ");
+                    String searchNumber = scanner.nextLine();
+                    Student found = StudentSearch.findByRegisterNumber(
+                            students, searchNumber);
+                    if (found == null) {
+                        System.out.println("Student not found.");
+                    } else {
+                        found.display();
+                    }
+                    break;
+
+                case 4:
                     System.out.println("Exiting application.");
                     break;
 
                 default:
                     System.out.println("Invalid choice.");
             }
-        } while (choice != 3);
+        } while (choice != 4);
 
         scanner.close();
     }
