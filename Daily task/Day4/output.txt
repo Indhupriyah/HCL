@@ -1,0 +1,3 @@
+Backpack - Rs. 600.0
+Price after Rs. 50 discount: Rs. 550.0
+Price after 10% discount: Rs. 540.0
