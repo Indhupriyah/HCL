@@ -1,0 +1,17 @@
+Student Search (ID: 111):
+No student found with this ID.
+
+STUDENT MARK REPORT
+-------------------
+Total Students : 10
+Passed Students: 6
+Highest Mark   : 90
+Average Mark   : 57.60
+
+STUDENT GRADES
+Arun - 85 - Grade B
+Charan - 67 - Grade C
+Divya - 90 - Grade A
+Farhan - 55 - Grade D
+Harini - 76 - Grade B
+Ishaan - 50 - Grade D
