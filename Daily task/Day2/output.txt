@@ -1,0 +1,4 @@
+Item: Java Programming Book
+Price: Rs. 250
+After discount: Rs. 200.0
+Available: true
