@@ -1,0 +1,14 @@
+Sample output for DebuggingWithAI.java
+(Stack trace line numbers may vary depending on the file.)
+
+Trying the original method:
+Exception: java.lang.NumberFormatException: For input string: "twenty"
+Stack trace:
+java.lang.NumberFormatException: For input string: "twenty"
+    at java.base/java.lang.NumberFormatException.forInputString(...)
+    at java.base/java.lang.Integer.parseInt(...)
+    at DebuggingWithAI.convertToAge(...)
+    at DebuggingWithAI.main(...)
+
+Trying the corrected method:
+Invalid age. Please enter a number.
