@@ -1,0 +1,10 @@
+Illustrative successful Maven test summary (not a captured local Maven run)
+
+[INFO] --- maven-compiler-plugin:3.13.0:compile ---
+[INFO] Compiling 1 source file
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile ---
+[INFO] Compiling 1 test source file
+[INFO] --- maven-surefire-plugin:3.2.5:test ---
+[INFO] Running com.hcl.assignment4.GradeAnalyzerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
