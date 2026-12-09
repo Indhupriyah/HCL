@@ -1,0 +1,61 @@
+Day 20 - Representative SQL Output
+(Values are based on database_setup.sql sample records.)
+
+1. INNER JOIN: student and department
+
+Anu   | Information Science
+Ravi  | Computer Science
+Meena | Information Science
+
+2. LEFT JOIN: all students
+
+Anu   | Information Science
+Ravi  | Computer Science
+Meena | Information Science
+Kumar | NULL
+
+3. RIGHT JOIN: all departments
+
+Anu   | Information Science
+Meena | Information Science
+Ravi  | Computer Science
+NULL  | Electronics
+
+4. FULL OUTER JOIN equivalent
+
+Anu   | Information Science
+Meena | Information Science
+Ravi  | Computer Science
+Kumar | NULL
+NULL  | Electronics
+
+5. COUNT students by department
+
+Information Science | 2
+Computer Science    | 1
+Electronics         | 0
+
+6. SUM enrolled course fees
+
+13500.00
+
+7. AVG marks by course
+
+Java   | 78.50
+SQL    | 90.00
+Python | 88.00
+
+8. HAVING AVG(marks) > 80
+
+SQL    | 90.00
+Python | 88.00
+
+9. View
+
+The view returns student IDs, names and their department names.
+
+10. Cascading delete
+
+After deleting student 103, the matching club_members record is also deleted.
+
+Note: This is representative output, not a captured execution from MySQL. Query row order may vary unless ORDER BY is used.
