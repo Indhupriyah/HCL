@@ -1,0 +1,46 @@
+Sample output for Day 19 SQL scripts
+(Representative output based on the INSERT statements.)
+
+1. Student and department relationship
+
++------------+--------------+----------------------+
+| student_id | student_name | department_name     |
++------------+--------------+----------------------+
+| 101        | Anu          | Information Science |
+| 102        | Ravi         | Computer Science    |
+| 103        | Meena        | Information Science |
++------------+--------------+----------------------+
+
+2. WHERE age >= 20
+
+Anu   | 20 | Erode
+Ravi  | 21 | Coimbatore
+Kumar | 22 | Salem
+
+3. IN ('Erode', 'Salem')
+
+Anu   | Erode
+Meena | Erode
+Kumar | Salem
+
+4. BETWEEN 19 AND 21
+
+Anu   | 20
+Ravi  | 21
+Meena | 19
+
+5. LIKE 'A%'
+
+Anu | 20 | Erode
+
+6. After UPDATE student_id = 4
+
+Kumar | 22 | Tiruppur
+
+7. After DELETE student_id = 3
+
+1 | Anu   | 20 | Erode
+2 | Ravi  | 21 | Coimbatore
+4 | Kumar | 22 | Tiruppur
+
+Note: This is representative sample output, not a captured execution from MySQL.
