@@ -44,10 +44,12 @@ public class StudentPerformanceAnalytics {
                 .max(Comparator.comparingDouble(Student::getTotalMarks));
 
         System.out.println("\n========== HIGHEST TOTAL MARKS ==========");
-        topper.ifPresentOrElse(
-                System.out::println,
-                () -> System.out.println("No student records available.")
-        );
+        if (topper.isPresent()) {
+            topper.get().toString();
+            System.out.println(topper.get());
+        } else {
+            System.out.println("No student records available.");
+        }
 
         Map<String, List<Student>> departmentGroups = students.stream()
                 .collect(Collectors.groupingBy(Student::getDepartment));
@@ -75,10 +77,11 @@ public class StudentPerformanceAnalytics {
                 .findFirst();
 
         System.out.println("\n========== STUDENT SEARCH ==========");
-        searchedStudent.ifPresentOrElse(
-                System.out::println,
-                () -> System.out.println("Student with ID 999 was not found.")
-        );
+        if (searchedStudent.isPresent()) {
+            System.out.println(searchedStudent.get());
+        } else {
+            System.out.println("Student with ID 999 was not found.");
+        }
 
         // CompletableFuture generates the department report asynchronously.
         System.out.println("\n========== ASYNCHRONOUS DEPARTMENT REPORT ==========");
