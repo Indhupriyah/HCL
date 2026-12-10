@@ -1,0 +1,64 @@
+ASSESSMENT 2 – EXPECTED RESULT SUMMARY
+======================================
+
+Sample data:
+- Students inserted initially: 10
+- Courses inserted: 5
+- Enrollments inserted: 15
+- Payment records inserted: 15
+
+Query result checks:
+
+1. WHERE department = 'CSE'
+   Aarav Kumar, Deepa S, Gowri P
+
+2. BETWEEN 5000 AND 20000
+   Java Programming – Rs. 12,000
+   Database Management Systems – Rs. 8,500
+   Web Development – Rs. 18,000
+   Data Analytics – Rs. 20,000
+   Computer Networks (Rs. 4,500) is excluded.
+
+3. Students enrolled in multiple courses
+   Aarav Kumar – 2
+   Bhavya Ravi – 2
+   Charan Raj – 2
+   Deepa S – 2
+   Ezhil M – 2
+   Farhan Ali – 2
+
+4. LEFT JOIN
+   Displays all 10 original students. Student 10 (Jeeva K) has no enrollment and appears with NULL enrollment columns.
+
+5. Course-wise enrollment count
+   Java Programming – 4
+   Database Management Systems – 4
+   Web Development – 3
+   Data Analytics – 2
+   Computer Networks – 2
+
+6. HAVING COUNT(*) > 3
+   Java Programming – 4
+   Database Management Systems – 4
+
+7. Successful payment revenue
+   Rs. 106,000.00
+
+8. View
+   Displays student name, course name, enrollment date, and payment status for each enrollment.
+
+9. Index
+   idx_enrollment_student_id on Enrollment(student_id)
+
+10. Transaction verification
+    ROLLBACK test record count: 0
+    COMMIT test record count: 1
+
+11. Enrolled but payment not completed
+    Bhavya Ravi – Java Programming – Pending
+    Charan Raj – Data Analytics – Failed
+    Deepa S – Web Development – Pending
+    Farhan Ali – Java Programming – Failed
+    Hari Prasad – Computer Networks – Pending
+
+Note: The SQL script is the source of truth. Run it in MySQL 8.0+ to view the complete result grids.
