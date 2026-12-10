@@ -45,7 +45,6 @@ public class StudentPerformanceAnalytics {
 
         System.out.println("\n========== HIGHEST TOTAL MARKS ==========");
         if (topper.isPresent()) {
-            topper.get().toString();
             System.out.println(topper.get());
         } else {
             System.out.println("No student records available.");
