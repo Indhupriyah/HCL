@@ -42,7 +42,7 @@ Query result checks:
    Database Management Systems – 4
 
 7. Successful payment revenue
-   Rs. 106,000.00
+   Rs. 118,500.00
 
 8. View
    Displays student name, course name, enrollment date, and payment status for each enrollment.
