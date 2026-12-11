@@ -1,64 +1,164 @@
-ASSESSMENT 2 – EXPECTED RESULT SUMMARY
-======================================
+ASSESSMENT 2 – SQL AND DATABASE
+================================
 
-Sample data:
-- Students inserted initially: 10
-- Courses inserted: 5
-- Enrollments inserted: 15
-- Payment records inserted: 15
+The following tables show the expected result grids produced by Assessment2.sql.
 
-Query result checks:
+1. STUDENTS FROM CSE DEPARTMENT
+-------------------------------
 
-1. WHERE department = 'CSE'
-   Aarav Kumar, Deepa S, Gowri P
++------------+--------------+------------+-------------------+----------------+
+| student_id | student_name | department | email             | admission_date |
++------------+--------------+------------+-------------------+----------------+
+|          1 | Aarav Kumar  | CSE        | aarav@example.com | 2024-06-10     |
+|          4 | Deepa S      | CSE        | deepa@example.com | 2024-06-13     |
+|          7 | Gowri P      | CSE        | gowri@example.com | 2024-06-16     |
++------------+--------------+------------+-------------------+----------------+
 
-2. BETWEEN 5000 AND 20000
-   Java Programming – Rs. 12,000
-   Database Management Systems – Rs. 8,500
-   Web Development – Rs. 18,000
-   Data Analytics – Rs. 20,000
-   Computer Networks (Rs. 4,500) is excluded.
+2. COURSES WITH FEES BETWEEN 5000 AND 20000
+-------------------------------------------
 
-3. Students enrolled in multiple courses
-   Aarav Kumar – 2
-   Bhavya Ravi – 2
-   Charan Raj – 2
-   Deepa S – 2
-   Ezhil M – 2
-   Farhan Ali – 2
++-----------+-----------------------------+-------------+------------+
+| course_id | course_name                 | category    | course_fee |
++-----------+-----------------------------+-------------+------------+
+|       201 | Java Programming            | Programming |   12000.00 |
+|       202 | Database Management Systems | Database    |    8500.00 |
+|       203 | Web Development              | Programming |   18000.00 |
+|       204 | Data Analytics               | Analytics   |   20000.00 |
++-----------+-----------------------------+-------------+------------+
 
-4. LEFT JOIN
-   Displays all 10 original students. Student 10 (Jeeva K) has no enrollment and appears with NULL enrollment columns.
+3. STUDENTS ENROLLED IN MORE THAN ONE COURSE
+--------------------------------------------
 
-5. Course-wise enrollment count
-   Java Programming – 4
-   Database Management Systems – 4
-   Web Development – 3
-   Data Analytics – 2
-   Computer Networks – 2
++------------+--------------+--------------+
+| student_id | student_name | course_count |
++------------+--------------+--------------+
+|          1 | Aarav Kumar  |            2 |
+|          2 | Bhavya Ravi  |            2 |
+|          3 | Charan Raj   |            2 |
+|          4 | Deepa S      |            2 |
+|          5 | Ezhil M      |            2 |
+|          6 | Farhan Ali   |            2 |
++------------+--------------+--------------+
 
-6. HAVING COUNT(*) > 3
-   Java Programming – 4
-   Database Management Systems – 4
+4. LEFT JOIN – ALL STUDENTS AND THEIR ENROLLMENTS
+-------------------------------------------------
 
-7. Successful payment revenue
-   Rs. 118,500.00
++------------+--------------+---------------+-----------+
+| student_id | student_name | enrollment_id | status    |
++------------+--------------+---------------+-----------+
+|          1 | Aarav Kumar  |           301 | Enrolled  |
+|          1 | Aarav Kumar  |           302 | Completed |
+|          2 | Bhavya Ravi  |           303 | Enrolled  |
+|          2 | Bhavya Ravi  |           304 | Enrolled  |
+|          3 | Charan Raj   |           305 | Completed |
+|          3 | Charan Raj   |           306 | Enrolled  |
+|          4 | Deepa S      |           307 | Completed |
+|          4 | Deepa S      |           308 | Enrolled  |
+|          5 | Ezhil M      |           309 | Enrolled  |
+|          5 | Ezhil M      |           310 | Enrolled  |
+|          6 | Farhan Ali   |           311 | Enrolled  |
+|          6 | Farhan Ali   |           312 | Enrolled  |
+|          7 | Gowri P      |           313 | Completed |
+|          8 | Hari Prasad  |           314 | Enrolled  |
+|          9 | Ishita N     |           315 | Enrolled  |
+|         10 | Jeeva K      |          NULL | NULL      |
++------------+--------------+---------------+-----------+
 
-8. View
-   Displays student name, course name, enrollment date, and payment status for each enrollment.
+5. COURSE-WISE ENROLLMENT COUNT
+-------------------------------
 
-9. Index
-   idx_enrollment_student_id on Enrollment(student_id)
++-----------+-----------------------------+------------------+
+| course_id | course_name                 | enrollment_count |
++-----------+-----------------------------+------------------+
+|       201 | Java Programming            |                4 |
+|       202 | Database Management Systems |                4 |
+|       203 | Web Development              |                3 |
+|       204 | Data Analytics               |                2 |
+|       205 | Computer Networks            |                2 |
++-----------+-----------------------------+------------------+
 
-10. Transaction verification
-    ROLLBACK test record count: 0
-    COMMIT test record count: 1
+6. COURSES WITH MORE THAN THREE ENROLLMENTS
+-------------------------------------------
 
-11. Enrolled but payment not completed
-    Bhavya Ravi – Java Programming – Pending
-    Charan Raj – Data Analytics – Failed
-    Deepa S – Web Development – Pending
-    Farhan Ali – Java Programming – Failed
-    Hari Prasad – Computer Networks – Pending
++-----------+-----------------------------+------------------+
+| course_id | course_name                 | enrollment_count |
++-----------+-----------------------------+------------------+
+|       201 | Java Programming            |                4 |
+|       202 | Database Management Systems |                4 |
++-----------+-----------------------------+------------------+
 
-Note: The SQL script is the source of truth. Run it in MySQL 8.0+ to view the complete result grids.
+7. TOTAL REVENUE FROM SUCCESSFUL PAYMENTS
+-----------------------------------------
+
++--------------------------+
+| total_successful_revenue |
++--------------------------+
+|                118500.00 |
++--------------------------+
+
+8. STUDENT-COURSE-PAYMENT VIEW
+------------------------------
+
++--------------+-----------------------------+-----------------+----------------+
+| student_name | course_name                 | enrollment_date | payment_status |
++--------------+-----------------------------+-----------------+----------------+
+| Aarav Kumar  | Java Programming            | 2025-01-05      | Successful     |
+| Bhavya Ravi  | Java Programming            | 2025-01-08      | Pending        |
+| Deepa S      | Java Programming            | 2025-01-13      | Successful     |
+| Farhan Ali   | Java Programming            | 2025-01-17      | Failed         |
+| Aarav Kumar  | Database Management Systems | 2025-01-07      | Successful     |
+| Charan Raj   | Database Management Systems | 2025-01-11      | Successful     |
+| Ezhil M      | Database Management Systems | 2025-01-15      | Successful     |
+| Ishita N     | Database Management Systems | 2025-01-21      | Successful     |
+| Bhavya Ravi  | Web Development              | 2025-01-10      | Successful     |
+| Deepa S      | Web Development              | 2025-01-14      | Pending        |
+| Gowri P      | Web Development              | 2025-01-19      | Successful     |
+| Charan Raj   | Data Analytics               | 2025-01-12      | Failed         |
+| Farhan Ali   | Data Analytics               | 2025-01-18      | Successful     |
+| Ezhil M      | Computer Networks            | 2025-01-16      | Successful     |
+| Hari Prasad  | Computer Networks            | 2025-01-20      | Pending        |
++--------------+-----------------------------+-----------------+----------------+
+
+9. INDEX CREATED
+----------------
+
+Index name: idx_enrollment_student_id
+Table: Enrollment
+Column: student_id
+
+10. TRANSACTION VERIFICATION
+----------------------------
+
+ROLLBACK – temporary student record is not saved.
+
++--------------------------+
+| rolled_back_record_count |
++--------------------------+
+|                        0 |
++--------------------------+
+
+COMMIT – Kavin S (student_id 11) is saved successfully.
+
++------------------------+
+| committed_record_count |
++------------------------+
+|                      1 |
++------------------------+
+
+11. STUDENTS WHOSE PAYMENTS ARE NOT COMPLETED
+---------------------------------------------
+
++------------+--------------+-------------------+---------------+----------------+
+| student_id | student_name | course_name       | enrollment_id | payment_status |
++------------+--------------+-------------------+---------------+----------------+
+|          2 | Bhavya Ravi  | Java Programming  |           303 | Pending        |
+|          3 | Charan Raj   | Data Analytics    |           306 | Failed         |
+|          4 | Deepa S      | Web Development   |           308 | Pending        |
+|          6 | Farhan Ali   | Java Programming  |           311 | Failed         |
+|          8 | Hari Prasad  | Computer Networks |           314 | Pending        |
++------------+--------------+-------------------+---------------+----------------+
+
+NOTE
+----
+These are the expected result grids for the sample records in Assessment2.sql.
+Run the SQL script in MySQL 8.0+ to generate and verify the results.
