@@ -1,0 +1,33 @@
+DAY 21 - SAMPLE OUTPUT
+======================
+
+Initial balances:
++------------+---------------+---------+
+| account_id | account_holder| balance |
++------------+---------------+---------+
+| 1          | Arun          | 5000.00 |
+| 2          | Bala          | 3000.00 |
++------------+---------------+---------+
+
+After ROLLBACK:
++------------+---------------+---------+
+| account_id | account_holder| balance |
++------------+---------------+---------+
+| 1          | Arun          | 5000.00 |
+| 2          | Bala          | 3000.00 |
++------------+---------------+---------+
+
+After COMMIT:
++------------+---------------+---------+
+| account_id | account_holder| balance |
++------------+---------------+---------+
+| 1          | Arun          | 4500.00 |
+| 2          | Bala          | 3500.00 |
++------------+---------------+---------+
+
+Isolation level:
+The initial value depends on the MySQL server configuration.
+After SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED,
+the session value is READ-COMMITTED.
+
+Note: Exact display formatting can vary by MySQL client.
