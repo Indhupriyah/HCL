@@ -1,7 +1,6 @@
 ASSESSMENT 2 – SQL AND DATABASE
 ================================
 
-The following tables show the expected result grids produced by Assessment2.sql.
 
 1. STUDENTS FROM CSE DEPARTMENT
 -------------------------------
