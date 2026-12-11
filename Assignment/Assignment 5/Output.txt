@@ -1,0 +1,60 @@
+Assignment 5 – Expected Output
+Database: assignment5_test_db
+
+1. RECORDS INSERTED
+Student table: 10 students
+Course table: 5 courses
+Enrollment table: 15 enrollments
+
+2. WHERE department = 'CSE'
+1 | Aarav Kumar | CSE
+4 | Deepa S | CSE
+6 | Farhan Ali | CSE
+
+3. IN ('CSE', 'IT')
+Aarav Kumar | CSE
+Bhavya Ravi | IT
+Deepa S | CSE
+Ezhil M | IT
+Farhan Ali | CSE
+Ishita R | IT
+
+4. BETWEEN 5000 AND 20000 (course_fee)
+Java Programming | 12000.00
+Database Management | 8500.00
+Web Development | 18000.00
+Data Analytics | 20000.00
+
+5. LIKE 'A%' (student_name)
+Aarav Kumar | CSE
+
+6. INNER JOIN
+Returns 15 rows because all 15 enrollment records have matching student and course records.
+Example rows:
+Aarav Kumar | Java Programming | 2026-01-10
+Aarav Kumar | Database Management | 2026-01-12
+Bhavya Ravi | Java Programming | 2026-01-11
+Deepa S | Web Development | 2026-01-18
+Ishita R | Data Analytics | 2026-01-25
+
+7. LEFT JOIN
+Returns all 10 students and their course details where available.
+Jeeva K appears with NULL for course_name because this student has no enrollment.
+
+8. COURSE-WISE REPORT
+Course Name | Total Students | Average Marks
+Java Programming | 4 | 84.75
+Database Management | 3 | 81.33
+Web Development | 3 | 87.67
+Data Analytics | 3 | 83.00
+Computer Networks | 2 | 74.50
+
+All five courses meet HAVING COUNT(enrollment_id) >= 2.
+
+9. TRANSACTION – ROLLBACK
+Temporary Student (ID 999) is visible inside the transaction before ROLLBACK.
+After ROLLBACK, SELECT for student_id 999 returns 0 rows.
+
+10. TRANSACTION – COMMIT
+Kavin S (ID 11) is inserted and committed.
+After COMMIT, SELECT for student_id 11 returns 1 row.
