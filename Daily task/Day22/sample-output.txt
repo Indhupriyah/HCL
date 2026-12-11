@@ -1,0 +1,43 @@
+DAY 22 - SAMPLE OUTPUT
+======================
+
+1. Department-wise enrolled student count and average marks
+
++-----------------+---------------+---------------+
+| department_name | student_count | average_marks |
++-----------------+---------------+---------------+
+| CSE             |             2 |         83.33 |
+| IT              |             2 |         87.50 |
+| ECE             |             1 |         70.00 |
++-----------------+---------------+---------------+
+
+2. Student count validation
+
++-----------------+---------------+
+| department_name | total_students|
++-----------------+---------------+
+| CSE             |             2 |
+| IT              |             2 |
+| ECE             |             1 |
++-----------------+---------------+
+
+3. Enrollment records without a matching student
+
+Empty result set.
+
+4. Joined rows inspection
+
+CSE:
+Arun  - 85.00
+Arun  - 90.00
+Bala  - 75.00
+
+IT:
+Charan - 80.00
+Divya  - 95.00
+
+ECE:
+Esha - 70.00
+
+Note: These are expected results for the sample records in ai_sql_validation.sql.
+Run the script in MySQL 8.0+ to generate and verify the results.
