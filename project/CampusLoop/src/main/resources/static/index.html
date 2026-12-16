@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#174c3c">
+    <title>CampusLoop | Your Campus Marketplace</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="nav-container">
+        <a href="/" class="brand">
+            <span class="brand-icon">↻</span>
+            CampusLoop<span class="brand-dot">.</span>
+        </a>
+
+        <nav id="main-nav" class="navigation" hidden>
+            <button data-page="marketplace">Explore</button>
+            <button data-page="listings">My Listings</button>
+            <button data-page="requests">Requests</button>
+            <button data-page="exchanges">Exchanges</button>
+        </nav>
+
+        <div id="guest-actions" class="nav-actions">
+            <a href="/login.html" class="btn btn-outline">Login</a>
+            <a href="/register.html" class="btn btn-primary">
+                Join CampusLoop
+            </a>
+        </div>
+
+        <div id="student-actions" class="nav-actions" hidden>
+            <button class="btn btn-primary" data-page="sell">
+                + Sell an item
+            </button>
+            <button class="avatar" data-page="profile"
+                    id="avatar" aria-label="My profile">S</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Landing Page -->
+
+    <section id="landing" hidden>
+        <div class="hero landing-hero">
+            <div class="hero-content">
+                <span class="eyebrow">EXCLUSIVELY FOR BIT STUDENTS</span>
+                <h1>Good things deserve<br>a second life.</h1>
+                <p>Buy smarter. Sell easier. Connect with your campus.
+                    Discover affordable pre-loved essentials from fellow
+                    students.</p>
+                <div class="hero-actions">
+                    <a href="/register.html" class="btn btn-light">
+                        Join the community →
+                    </a>
+                    <a href="/login.html" class="btn btn-glass">
+                        Sign in
+                    </a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="floating-item item-one">📚</div>
+                <div class="floating-item item-two">💻</div>
+                <div class="floating-item item-three">🚲</div>
+                <div class="loop-symbol">↻</div>
+            </div>
+        </div>
+
+        <div class="section-heading centered">
+            <span class="kicker">THE SMARTER CAMPUS LIFESTYLE</span>
+            <h2>Built for students, by students.</h2>
+            <p>Everything you need, closer than you think.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-icon">🎓</span>
+                <h3>Campus community</h3>
+                <p>Register using your BIT college email address.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon">🌱</span>
+                <h3>Choose sustainability</h3>
+                <p>Give useful items another life and reduce waste.</p>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon">🤝</span>
+                <h3>Meet and exchange</h3>
+                <p>Coordinate purchases and meet on campus.</p>
+            </article>
+        </div>
+
+        <div class="section-heading centered">
+            <h2>How CampusLoop works</h2>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="step-number">01</span>
+                <h3>Create an account</h3>
+                <p>Join using your college email and student details.</p>
+            </article>
+            <article class="feature-card">
+                <span class="step-number">02</span>
+                <h3>Explore or sell</h3>
+                <p>Find campus essentials or list items you no longer use.</p>
+            </article>
+            <article class="feature-card">
+                <span class="step-number">03</span>
+                <h3>Complete the exchange</h3>
+                <p>Send a request, meet the seller and confirm your exchange.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Marketplace -->
+
+    <section id="marketplace" class="page" hidden>
+        <div class="hero marketplace-hero">
+            <div class="hero-content">
+                <span class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</span>
+                <h1>Find your next<br>campus essential.</h1>
+                <p>Discover great finds from fellow BIT students.</p>
+                <form id="hero-search" class="hero-search">
+                    <input id="hero-search-input"
+                           placeholder="Search books, calculators, laptops..."
+                           aria-label="Search products">
+                    <button class="btn btn-primary">Search</button>
+                </form>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="floating-item item-one">📚</div>
+                <div class="floating-item item-two">🎧</div>
+                <div class="loop-symbol">↻</div>
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <h2>Explore categories</h2>
+            <p>Find exactly what you need.</p>
+        </div>
+
+        <div id="category-grid" class="category-grid"></div>
+
+        <div class="section-heading">
+            <h2>Fresh finds on campus</h2>
+            <p>Discover available listings.</p>
+        </div>
+
+        <form id="filter-form" class="filter-bar">
+            <input id="search" placeholder="Search products..."
+                   aria-label="Search products">
+
+            <select id="category-filter" aria-label="Category">
+                <option value="">All categories</option>
+            </select>
+
+            <select id="condition-filter" aria-label="Condition">
+                <option value="">All conditions</option>
+                <option value="NEW">New</option>
+                <option value="LIKE_NEW">Like new</option>
+                <option value="GOOD">Good</option>
+                <option value="FAIR">Fair</option>
+                <option value="POOR">Poor</option>
+            </select>
+
+            <input type="number" id="min-price" min="0"
+                   placeholder="Min ₹" aria-label="Minimum price">
+
+            <input type="number" id="max-price" min="0"
+                   placeholder="Max ₹" aria-label="Maximum price">
+
+            <button class="btn btn-primary">Apply</button>
+            <button type="button" id="clear-filters"
+                    class="btn btn-outline">Reset</button>
+        </form>
+
+        <p id="result-count" class="muted"></p>
+        <div id="product-grid" class="product-grid"></div>
+
+        <div class="pagination">
+            <button id="prev-page" class="btn btn-outline">← Previous</button>
+            <span id="page-number">Page 1</span>
+            <button id="next-page" class="btn btn-outline">Next →</button>
+        </div>
+    </section>
+
+    <!-- Sell Product -->
+
+    <section id="sell" class="page" hidden>
+        <div class="section-heading">
+            <span class="kicker">GIVE YOUR ITEMS A SECOND LIFE</span>
+            <h1 id="sell-heading">Sell an item</h1>
+            <p>Create a listing for your campus community.</p>
+        </div>
+
+        <form id="product-form" class="form-card wide-form">
+            <input type="hidden" id="edit-id">
+
+            <div class="form-grid">
+                <label class="field full">
+                    Product title
+                    <input id="product-title" required maxlength="150"
+                           placeholder="e.g. Scientific Calculator">
+                </label>
+
+                <label class="field">
+                    Category
+                    <select id="product-category" required></select>
+                </label>
+
+                <label class="field">
+                    Condition
+                    <select id="product-condition" required>
+                        <option value="NEW">New</option>
+                        <option value="LIKE_NEW">Like new</option>
+                        <option value="GOOD" selected>Good</option>
+                        <option value="FAIR">Fair</option>
+                        <option value="POOR">Poor</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Selling price (₹)
+                    <input type="number" id="product-price"
+                           min="0" max="99999999.99"
+                           step="0.01" required>
+                </label>
+
+                <label class="field">
+                    Original price (optional)
+                    <input type="number" id="original-price"
+                           min="0" max="99999999.99" step="0.01">
+                </label>
+
+                <label class="field full">
+                    Description
+                    <textarea id="product-description" required
+                              maxlength="5000" rows="5"
+                              placeholder="Describe the item and its condition."></textarea>
+                </label>
+
+                <label class="field full">
+                    Campus pickup location
+                    <input id="pickup-location" required maxlength="150"
+                           placeholder="e.g. BIT Main Library">
+                </label>
+
+                <label class="field full upload-box">
+                    <span class="upload-icon">↑</span>
+                    Product photograph
+                    <input type="file" id="product-image"
+                           accept="image/jpeg,image/png">
+                    <small>JPG or PNG · Maximum 5 MB</small>
+                    <img id="image-preview" alt="Product preview" hidden>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-outline"
+                        data-page="listings">Cancel</button>
+                <button id="publish-button" class="btn btn-primary"
+                        type="submit">Publish listing</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- My Listings -->
+
+    <section id="listings" class="page" hidden>
+        <div class="section-heading heading-row">
+            <div>
+                <span class="kicker">YOUR SELLER DASHBOARD</span>
+                <h1>My listings</h1>
+                <p>Manage the items you have listed.</p>
+            </div>
+            <button class="btn btn-primary" data-page="sell">
+                + New listing
+            </button>
+        </div>
+        <div id="my-listings" class="product-grid"></div>
+    </section>
+
+    <!-- Requests -->
+
+    <section id="requests" class="page" hidden>
+        <div class="section-heading">
+            <span class="kicker">BUY AND SELL</span>
+            <h1>Purchase requests</h1>
+            <p>Manage your incoming and outgoing requests.</p>
+        </div>
+
+        <div class="tabs">
+            <button id="incoming-tab" class="tab active"
+                    data-request-tab="incoming">Incoming requests</button>
+            <button id="outgoing-tab" class="tab"
+                    data-request-tab="outgoing">Outgoing requests</button>
+        </div>
+
+        <div id="request-list" class="record-list"></div>
+    </section>
+
+    <!-- Exchanges -->
+
+    <section id="exchanges" class="page" hidden>
+        <div class="section-heading">
+            <span class="kicker">MEET. EXCHANGE. COMPLETE.</span>
+            <h1>My exchanges</h1>
+            <p>Coordinate offline transactions with fellow students.</p>
+        </div>
+        <div class="notice">
+            Meet in a public campus location. Confirm the exchange
+            only after receiving the item or payment.
+        </div>
+        <div id="exchange-list" class="record-list"></div>
+    </section>
+
+    <!-- Profile -->
+
+    <section id="profile" class="page" hidden>
+        <div class="section-heading">
+            <h1>My profile</h1>
+            <p>Manage your CampusLoop account.</p>
+        </div>
+        <div id="profile-content" class="form-card"></div>
+    </section>
+
+</main>
+
+<!-- Product Details Modal -->
+
+<dialog id="product-dialog">
+    <div class="dialog-top">
+        <span class="kicker">PRODUCT DETAILS</span>
+        <button id="close-dialog" class="icon-button"
+                aria-label="Close product details">×</button>
+    </div>
+    <div id="product-detail"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div>
+            <strong>CampusLoop.</strong>
+            <p>Made for the BIT student community.</p>
+        </div>
+        <span>Buy local. Reuse more. Waste less.</span>
+    </div>
+</footer>
+
+</body>
+</html>

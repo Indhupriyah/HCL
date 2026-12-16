@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusLoop</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+</head>
+<body class="auth-body">
+
+<div class="auth-layout">
+    <aside class="auth-banner">
+        <a href="/" class="brand light-brand">
+            <span class="brand-icon">↻</span> CampusLoop.
+        </a>
+        <div>
+            <span class="eyebrow">YOUR CAMPUS MARKETPLACE</span>
+            <h1>Find more.<br>Spend less.<br>Waste less.</h1>
+            <p>A smarter way to buy and sell within your college community.</p>
+        </div>
+        <p>Exclusively for BIT students.</p>
+    </aside>
+
+    <main class="auth-main">
+        <div class="auth-form">
+            <a href="/" class="back-link">← Back to home</a>
+            <span class="kicker">WELCOME BACK</span>
+            <h1>Sign in</h1>
+            <p>Continue your CampusLoop journey.</p>
+
+            <form id="login-form">
+                <label class="field">
+                    College email
+                    <input type="email" id="email" required
+                           autocomplete="email"
+                           placeholder="yourname@bitsathy.ac.in">
+                </label>
+
+                <label class="field">
+                    Password
+                    <input type="password" id="password"
+                           autocomplete="current-password"
+                           required placeholder="Enter your password">
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" id="show-password">
+                    Show password
+                </label>
+
+                <div id="auth-error" class="error-box" hidden></div>
+
+                <button type="submit" class="btn btn-primary full-btn">
+                    Sign in →
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                New to CampusLoop?
+                <a href="/register.html">Create an account</a>
+            </p>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

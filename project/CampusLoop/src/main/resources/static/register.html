@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Register | CampusLoop</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+</head>
+<body class="auth-body">
+
+<div class="auth-layout">
+    <aside class="auth-banner">
+        <a href="/" class="brand light-brand">
+            <span class="brand-icon">↻</span> CampusLoop.
+        </a>
+        <div>
+            <span class="eyebrow">JOIN YOUR CAMPUS COMMUNITY</span>
+            <h1>Small exchanges.<br>Big impact.</h1>
+            <p>Discover affordable essentials and give your unused items
+                a second life.</p>
+        </div>
+        <p>Made for Bannari Amman Institute of Technology.</p>
+    </aside>
+
+    <main class="auth-main">
+        <div class="auth-form register-form">
+            <a href="/" class="back-link">← Back to home</a>
+            <span class="kicker">GET STARTED</span>
+            <h1>Create your account</h1>
+            <p>Join the CampusLoop student community.</p>
+
+            <form id="register-form">
+                <div class="form-grid">
+                    <label class="field full">
+                        Full name
+                        <input id="name" required maxlength="100"
+                               autocomplete="name"
+                               placeholder="Enter your full name">
+                    </label>
+
+                    <label class="field">
+                        Roll number
+                        <input id="roll-number" required maxlength="30"
+                               placeholder="College roll number">
+                    </label>
+
+                    <label class="field">
+                        Year of study
+                        <select id="year" required>
+                            <option value="">Select year</option>
+                            <option value="1">First year</option>
+                            <option value="2">Second year</option>
+                            <option value="3">Third year</option>
+                            <option value="4">Fourth year</option>
+                        </select>
+                    </label>
+
+                    <label class="field full">
+                        Department
+                        <input id="department" required maxlength="100"
+                               placeholder="e.g. ISE, CSE, ECE">
+                    </label>
+
+                    <label class="field full">
+                        College email
+                        <input type="email" id="email" required
+                               autocomplete="email"
+                               placeholder="yourname@bitsathy.ac.in">
+                        <small>Only @bitsathy.ac.in addresses are accepted.</small>
+                    </label>
+
+                    <label class="field full">
+                        Password
+                        <input type="password" id="password" required
+                               minlength="8" maxlength="72"
+                               autocomplete="new-password"
+                               placeholder="Minimum 8 characters">
+                    </label>
+
+                    <label class="field full">
+                        Confirm password
+                        <input type="password" id="confirm-password"
+                               required autocomplete="new-password"
+                               placeholder="Re-enter password">
+                    </label>
+                </div>
+
+                <label class="check-label">
+                    <input type="checkbox" id="show-password">
+                    Show passwords
+                </label>
+
+                <div id="auth-error" class="error-box" hidden></div>
+
+                <button class="btn btn-primary full-btn" type="submit">
+                    Create account →
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already registered?
+                <a href="/login.html">Sign in</a>
+            </p>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
