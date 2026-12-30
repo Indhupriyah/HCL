@@ -1,0 +1,9 @@
+2026-12-30 09:00:00.100 INFO  [main] [correlationId=none] LoggingMonitoringApplication - Logging and Monitoring application started successfully
+2026-12-30 09:01:12.210 INFO  [http-nio-8080-exec-1] [correlationId=demo-req-001] LoggingService - Greeting request processed
+2026-12-30 09:02:05.410 WARN  [http-nio-8080-exec-2] [correlationId=demo-req-002] GlobalExceptionHandler - Request validation failed; fieldErrors=1
+2026-12-30 09:03:44.020 ERROR [http-nio-8080-exec-3] [correlationId=demo-req-003] LoggingService - Simulated service operation failed
+
+Sanitization:
+- No passwords, tokens, authorization headers, session IDs, email addresses, or unnecessary personal information.
+- Correlation IDs are illustrative.
+- This is an illustrative sample, not output copied from a live run.
